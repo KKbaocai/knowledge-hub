@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识库中心 · Knowledge Hub</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+</head>
+<body>
+  <!-- 密码验证页 -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-container">
+      <div class="auth-icon">📚</div>
+      <h1 class="auth-title">知识库中心</h1>
+      <p class="auth-subtitle">Knowledge Hub · 请输入访问密码</p>
+      <form id="auth-form">
+        <input type="password" id="password-input" placeholder="请输入密码" autocomplete="off" />
+        <button type="submit" class="auth-btn">进入系统</button>
+      </form>
+      <p id="auth-error" class="auth-error hidden">密码错误，请重试</p>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="app-screen" class="screen">
+    <!-- 侧边栏 -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">K</div>
+        <div class="logo-text">
+          <div class="logo-title">知识库中心</div>
+          <div class="logo-subtitle">Knowledge Hub</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <button id="refresh-btn" class="sidebar-btn" title="刷新数据">
+          <span>🔄</span> <span class="btn-text">刷新数据</span>
+        </button>
+        <button id="logout-btn" class="sidebar-btn logout">
+          <span>🚪</span> <span class="btn-text">退出登录</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <header class="header">
+        <button id="toggle-sidebar" class="toggle-btn">☰</button>
+        <h2 id="view-title" class="header-title"></h2>
+        <div class="header-spacer"></div>
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="搜索..." />
+        </div>
+        <div id="loading-indicator" class="loading hidden">
+          <div class="spinner"></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- 统计卡片 -->
+        <div id="stats-bar" class="stats-bar"></div>
+        <!-- 内容区域 -->
+        <div id="content-area"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Markdown 阅读弹窗 -->
+  <div id="reader-modal" class="modal hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button id="modal-close" class="modal-close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
